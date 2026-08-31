@@ -19,6 +19,10 @@ select {
   min-height: 100vh;
 }
 
+/* =========================
+   CABEÇALHO
+========================= */
+
 .header {
   height: 80px;
   padding: 0 7%;
@@ -35,17 +39,29 @@ select {
   gap: 12px;
 }
 
-.logo span {
-  width: 42px;
-  height: 42px;
+/* FOTO DA GIOVANA */
+
+.logo-circle {
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
   border-radius: 50%;
+  overflow: hidden;
   display: flex;
   align-items: center;
   justify-content: center;
   background: #d88baa;
-  color: white;
-  font-weight: bold;
+  box-shadow: 0 8px 20px rgba(216, 139, 170, 0.25);
 }
+
+.logo-circle img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* NOME */
 
 .logo strong,
 .logo small {
@@ -61,6 +77,10 @@ select {
   color: #98727f;
   font-size: 11px;
 }
+
+/* =========================
+   MENU
+========================= */
 
 nav {
   display: flex;
@@ -78,6 +98,10 @@ nav button {
 nav button:hover {
   color: #c36f91;
 }
+
+/* =========================
+   HERO
+========================= */
 
 .hero {
   min-height: 570px;
@@ -112,6 +136,10 @@ h1 {
   line-height: 1.7;
 }
 
+/* =========================
+   BOTÃO
+========================= */
+
 .primary {
   margin-top: 20px;
   padding: 14px 24px;
@@ -129,11 +157,25 @@ h1 {
   background: #c97899;
 }
 
+.primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* =========================
+   CARTÃO DA GIOVANA
+========================= */
+
 .hero-card {
   width: 330px;
   height: 390px;
   border-radius: 180px 180px 30px 30px;
-  background: linear-gradient(145deg, #f3cbd9, #e7a9bf);
+  background: linear-gradient(
+    145deg,
+    #f3cbd9,
+    #e7a9bf
+  );
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -147,11 +189,18 @@ h1 {
   height: 100px;
   border-radius: 50%;
   background: white;
+  overflow: hidden;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 40px;
   margin-bottom: 20px;
+}
+
+.hero-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 }
 
 .hero-card h2 {
@@ -162,6 +211,10 @@ h1 {
 .hero-card p {
   color: #76535f;
 }
+
+/* =========================
+   SOBRE
+========================= */
 
 .about {
   padding: 80px 15%;
@@ -181,6 +234,10 @@ h1 {
   line-height: 1.7;
 }
 
+/* =========================
+   PÁGINAS
+========================= */
+
 .page {
   padding: 70px 8%;
   min-height: 650px;
@@ -189,6 +246,41 @@ h1 {
 .page h1 {
   font-size: 48px;
 }
+
+/* =========================
+   CATEGORIAS
+========================= */
+
+.categories {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 25px;
+}
+
+.category {
+  padding: 10px 18px;
+  border-radius: 25px;
+  border: 1px solid #e4ccd6;
+  background: white;
+  color: #624b55;
+  cursor: pointer;
+}
+
+.category:hover {
+  border-color: #d88baa;
+  color: #c36f91;
+}
+
+.category.active {
+  background: #d88baa;
+  border-color: #d88baa;
+  color: white;
+}
+
+/* =========================
+   SERVIÇOS
+========================= */
 
 .services {
   display: grid;
@@ -227,6 +319,35 @@ h1 {
   color: #8d747d;
 }
 
+/* =========================
+   FOTOS DOS SERVIÇOS
+========================= */
+
+.service-image {
+  width: 100%;
+  height: 220px;
+  border-radius: 15px;
+  margin-bottom: 20px;
+  overflow: hidden;
+  background: #f8e9ee;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #a87989;
+  text-align: center;
+}
+
+.service-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* =========================
+   AGENDAMENTO
+========================= */
+
 .booking {
   max-width: 800px;
   margin: auto;
@@ -253,12 +374,86 @@ select {
   border: 1px solid #e4ccd6;
   border-radius: 10px;
   outline: none;
+  background: white;
 }
 
 input:focus,
 select:focus {
   border-color: #d88baa;
 }
+
+/* =========================
+   HORÁRIOS
+========================= */
+
+.horarios-area {
+  margin-top: 15px;
+}
+
+.horarios-status {
+  padding: 15px;
+  border-radius: 15px;
+  background: #fafafa;
+  margin-top: 10px;
+}
+
+.horarios-vazio {
+  padding: 18px;
+  border-radius: 15px;
+  background: #fff5f7;
+  border: 1px solid #f0d5dc;
+  margin-top: 10px;
+}
+
+.horarios-vazio p {
+  margin-bottom: 0;
+}
+
+.horarios-grid {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(95px, 1fr)
+  );
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.horario {
+  padding: 14px 10px;
+  border-radius: 14px;
+  border: 1px solid #ead6dc;
+  background: white;
+  color: #555;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 16px;
+}
+
+.horario:hover {
+  border-color: #d88baa;
+}
+
+.horario.active {
+  border: 2px solid #d88baa;
+  background: #d88baa;
+  color: white;
+}
+
+.horario-selecionado {
+  margin-top: 18px;
+  padding: 15px;
+  border-radius: 15px;
+  background: #f8edf1;
+}
+
+.horario-selecionado strong {
+  margin-left: 5px;
+}
+
+/* =========================
+   RODAPÉ
+========================= */
 
 footer {
   padding: 35px;
@@ -271,7 +466,27 @@ footer p {
   color: #dcb8c5;
 }
 
+.admin-button {
+  margin-top: 15px;
+  padding: 10px 18px;
+  border: 1px solid #d88baa;
+  border-radius: 20px;
+  background: transparent;
+  color: #d88baa;
+  cursor: pointer;
+}
+
+.admin-button:hover {
+  background: #d88baa;
+  color: white;
+}
+
+/* =========================
+   CELULAR
+========================= */
+
 @media (max-width: 800px) {
+
   .header {
     height: auto;
     padding: 20px;
@@ -283,6 +498,11 @@ footer p {
     padding: 50px 25px;
     flex-direction: column;
     text-align: center;
+  }
+
+  .hero-text p {
+    margin-left: auto;
+    margin-right: auto;
   }
 
   .hero-card {
@@ -298,8 +518,20 @@ footer p {
     padding: 50px 25px;
   }
 
+  .page h1 {
+    font-size: 40px;
+  }
+
   nav {
     flex-wrap: wrap;
     justify-content: center;
+  }
+
+  .logo {
+    justify-content: center;
+  }
+
+  form {
+    padding: 25px;
   }
 }
